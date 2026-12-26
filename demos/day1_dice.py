@@ -56,6 +56,9 @@ def allow_all(call):
 
 def main():
     """Run the dice task once and print the transcript."""
+    # Windows consoles default to a legacy code page that cannot show
+    # characters such as the em dash the model often writes.
+    sys.stdout.reconfigure(encoding="utf-8")
     task = "Roll 3 dice and tell me whether the total beats 10"
     print(f"user: {task}")
     messages = [{"role": "user", "text": task}]
